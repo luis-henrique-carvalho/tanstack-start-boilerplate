@@ -1,242 +1,143 @@
-Welcome to your new TanStack Start app!
+# 🚀 TanStack Start Boilerplate
 
-# Getting Started
+A premium, production-ready full-stack React starter template built on top of **TanStack Start**, featuring modern authentication, database migrations, styling, backgrounds jobs, and a comprehensive test suite.
 
-To run this application:
+## 🛠️ Tech Stack
+
+- **Framework:** [TanStack Start](https://tanstack.com/start) (React 19, SSR, Server Functions, File-based Router & Query)
+- **Authentication:** [Better Auth](https://www.better-auth.com/) (Sign In, Sign Up, OTP, Password Reset, and Drizzle adapter)
+- **Database / ORM:** [Drizzle ORM](https://orm.drizzle.team/) with **PostgreSQL** (`pg`)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn UI](https://ui.shadcn.com/)
+- **Background Jobs:** [Inngest](https://www.inngest.com/) (Event-driven queues and serverless background tasks)
+- **Testing:** [Vitest](https://vitest.dev/) (Unit & browser testing with Playwright & React Testing Library)
+- **Formatting & Linting:** [Prettier](https://prettier.io/) & [ESLint](https://eslint.org/)
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+
+Make sure you have **Node.js (v20+)** and a running **PostgreSQL** instance.
+
+### 2. Clone & Install Dependencies
 
 ```bash
+# Install packages
 npm install
+```
+
+### 3. Environment Setup
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+Generate the `BETTER_AUTH_SECRET`:
+
+```bash
+npx @better-auth/cli secret
+```
+
+Then, configure the `DATABASE_URL` in `.env.local` to point to your PostgreSQL database.
+
+### 4. Database Setup
+
+To push your initial Drizzle schema to the database:
+
+```bash
+npm run db:push
+```
+
+### 5. Running the Application
+
+Start the local development server:
+
+```bash
 npm run dev
 ```
 
-# Building For Production
+The application will be running at [http://localhost:3000](http://localhost:3000).
 
-To build this application for production:
+### 6. Background Jobs (Inngest)
+
+To run and debug Inngest functions locally, start the Inngest Dev Server:
 
 ```bash
-npm run build
+npx inngest-cli@latest dev
 ```
 
-## Testing
+This runs the dev client dashboard at [http://localhost:8288](http://localhost:8288).
 
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
+---
 
+## 🧪 Testing
+
+This boilerplate features a robust testing setup with Node and Browser runners.
+
+To run the full test suite:
 ```bash
 npm run test
 ```
 
-## Styling
+### Individual Test Commands:
+- **Node Tests only:** `npm run test:node` (services, repository integration, DTO validation)
+- **Browser Tests only:** `npm run test:browser` (components, UI behaviors in a headless browser via Playwright)
+- **Watch mode:** `npm run test:watch`
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Uninstall the packages: `npm install @tailwindcss/vite tailwindcss -D`
-
-## Linting & Formatting
-
-This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
-
+To run integration tests that require a database, spin up the test container:
 ```bash
-npm run lint
-npm run format
-npm run check
+# Start test database
+npm run db:test:up
+
+# Run tests
+npm run test:integration
+
+# Stop test database
+npm run db:test:down
 ```
 
-## Shadcn
+---
 
-Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
+## 📁 Project Structure
 
-```bash
-pnpm dlx shadcn@latest add button
+```text
+├── docs/                      # Architectural documents, PRDs, and Epics
+├── drizzle/                   # Drizzle migrations and schemas
+├── openspec/                  # Spec-driven development change tracking (OpenSpec)
+├── public/                    # Static assets
+├── scripts/                   # Utility scripts (e.g. creating test users)
+└── src/
+    ├── components/            # Reusable UI elements (Shadcn)
+    ├── lib/                   # General utilities, auth configuration, and helpers
+    ├── modules/               # Domain-driven feature directories (Auth, Dashboard, Tasks, Users)
+    ├── routes/                # File-based TanStack Start routes
+    ├── styles/                # Tailwind v4 theme and style setups
+    ├── test-utils/            # Testing helpers (DB setups, mock cookies)
+    └── routeTree.gen.ts       # Auto-generated TanStack router routes
 ```
 
-## Setting up Better Auth
+---
 
-1. Generate and set the `BETTER_AUTH_SECRET` environment variable in your `.env.local`:
+## 🛠️ Useful Scripts
 
-   ```bash
-   npx -y @better-auth/cli secret
-   ```
+| Script | Description |
+|---|---|
+| `npm run dev` | Starts Vite dev server for TanStack Start |
+| `npm run build` | Builds production bundle |
+| `npm run lint` | Lints code using ESLint |
+| `npm run format` | Formats code with Prettier |
+| `npm run db:generate` | Generates Drizzle migration files |
+| `npm run db:migrate` | Runs Drizzle migrations on the DB |
+| `npm run db:studio` | Opens Drizzle Studio database editor |
+| `npm run seed:users` | Seeds development database with test users |
 
-2. Visit the [Better Auth documentation](https://www.better-auth.com) to unlock the full potential of authentication in your app.
+---
 
-### Adding a Database (Optional)
+## 📝 Learn More
 
-Better Auth can work in stateless mode, but to persist user data, add a database:
-
-```typescript
-// src/lib/auth.ts
-import { betterAuth } from 'better-auth'
-import { Pool } from 'pg'
-
-export const auth = betterAuth({
-  database: new Pool({
-    connectionString: process.env.DATABASE_URL,
-  }),
-  // ... rest of config
-})
-```
-
-Then run migrations:
-
-```bash
-npx -y @better-auth/cli migrate
-```
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from '@tanstack/react-router'
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- Learn more about [TanStack Start](https://tanstack.com/start).
+- Refer to [Better Auth](https://www.better-auth.com/docs) for auth configuration details.
+- Read through the [docs/ARQUITECTURE.md](docs/ARQUITECTURE.md) file inside the project for architectural patterns.
